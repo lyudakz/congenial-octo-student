@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РемПрофи — Ремонт квартир под ключ в Алматы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Manrope & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#F0F4F8',
+                        surface: '#FFFFFF',
+                        surfaceAlt: '#F8FAFC',
+                        ink: '#0F172A',
+                        muted: '#475569',
+                        subtle: '#64748B',
+                        line: '#CBD5E1',
+                        accent: {
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                            soft: '#EFF6FF',
+                        },
+                        steel: {
+                            DEFAULT: '#334155',
+                            light: '#E2E8F0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F0F4F8;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+        .arch-grid {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        input[type="range"].arch-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 2px;
+            background: #CBD5E1;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].arch-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #2563EB;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1px #2563EB;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].arch-range::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].arch-range::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #2563EB;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1px #2563EB;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+            background: #E2E8F0;
+        }
+        .ba-after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: inset(0 0 0 50%);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #2563EB;
+            cursor: ew-resize;
+            z-index: 20;
+            transform: translateX(-50%);
+        }
+        .ba-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #FFFFFF;
+            border: 1px solid #2563EB;
+            color: #2563EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .ba-handle:hover .ba-knob {
+            background: #2563EB;
+            color: #FFFFFF;
+        }
+        .ba-placeholder-before {
+            background-color: #DDE3EA;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(51, 65, 85, 0.04) 0, rgba(51, 65, 85, 0.04) 1px, transparent 0, transparent 16px),
+                linear-gradient(to right, rgba(100, 116, 139, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(100, 116, 139, 0.18) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+        .ba-placeholder-after {
+            background-color: #F1F5F9;
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.10), transparent 55%),
+                linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-white">
+
+    <!-- ==================== ФИКСИРОВАННЫЙ ХЕДЕР ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-md border-b border-line">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип -->
+                <button type="button" onclick="switchPage('home', true)" class="flex items-center gap-3 text-left group">
+                    <div class="w-9 h-9 border border-line bg-surfaceAlt flex items-center justify-center group-hover:border-accent transition-colors">
+                        <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M3 21h18M4 21V7l8-4 8 4v14M9 21v-6h6v6"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="block font-display font-extrabold text-base tracking-[0.14em] text-ink uppercase">РемПрофи</span>
+                        <span class="block text-[10px] tracking-[0.16em] text-subtle uppercase mt-1">Алматы • под ключ</span>
+                    </div>
+                </button>
+
+                <!-- Навигация (десктоп) -->
+                <nav class="hidden lg:flex items-center gap-6">
+                    <div class="flex items-center border border-line bg-canvas p-0.5">
+                        <button type="button" data-nav="home" onclick="switchPage('home', true)" class="nav-tab px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] transition-all bg-surface text-ink shadow-sm">
+                            Главная
+                        </button>
+                        <button type="button" data-nav="portfolio" onclick="switchPage('portfolio', true)" class="nav-tab px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] transition-all text-muted hover:text-ink">
+                            Примеры работ (ДО / ПОСЛЕ)
+                        </button>
+                    </div>
+                    <button type="button" onclick="navigateToSection('types')" class="text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">Виды ремонта</button>
+                    <button type="button" onclick="navigateToSection('about')" class="text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">О компании</button>
+                    <button type="button" onclick="navigateToSection('reviews')" class="text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">Отзывы</button>
+                    <button type="button" onclick="navigateToSection('calculator')" class="text-xs font-bold uppercase tracking-[0.1em] text-accent hover:text-accent-hover transition-colors">Калькулятор</button>
+                </nav>
+
+                <!-- Действия справа -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="tel:+77001234567" class="text-sm font-bold text-ink tabular hover:text-accent transition-colors hidden xl:block">+7 (700) 123-45-67</a>
+                    <button type="button" onclick="openMeasureModal()" class="px-5 py-2.5 bg-ink hover:bg-accent text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors">
+                        Бесплатный замер
+                    </button>
+                </div>
+
+                <!-- Бургер (мобильный) -->
+                <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 border border-line bg-surfaceAlt text-ink" aria-label="Меню">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-2">
+            <button type="button" onclick="switchPage('home', true); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-bold uppercase tracking-[0.1em] bg-canvas text-ink">Главная</button>
+            <button type="button" onclick="switchPage('portfolio', true); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-muted hover:bg-canvas">Примеры работ (ДО / ПОСЛЕ)</button>
+            <button type="button" onclick="navigateToSection('types'); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:bg-canvas">Виды ремонта</button>
+            <button type="button" onclick="navigateToSection('about'); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:bg-canvas">О компании</button>
+            <button type="button" onclick="navigateToSection('reviews'); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted hover:bg-canvas">Отзывы</button>
+            <button type="button" onclick="navigateToSection('calculator'); closeMobileMenu();" class="block w-full text-left px-3 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-accent hover:bg-accent-soft">Калькулятор стоимости</button>
+            <button type="button" onclick="openMeasureModal(); closeMobileMenu();" class="w-full mt-2 py-3 bg-ink text-white text-xs font-bold uppercase tracking-[0.12em]">Записаться на бесплатный замер</button>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- ==================== СТРАНИЦА 1: ГЛАВНАЯ ==================== -->
+        <section id="page-home" class="fade-in">
+
+            <!-- БЛОК 1: ГЛАВНЫЙ ЭКРАН -->
+            <div class="relative arch-grid border-b border-line bg-surfaceAlt">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-8">
+                            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 border border-line bg-surface text-[11px] font-bold uppercase tracking-[0.18em] text-steel mb-6">
+                                <span class="w-2 h-2 bg-accent"></span>
+                                Алматы и область • Договор и фиксированная смета
+                            </div>
+                            <h1 class="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-6">
+                                Ремонт квартир под ключ в Алматы <span class="text-accent">точно в срок</span> и без скрытых доплат
+                            </h1>
+                            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+                                Фиксируем итоговую стоимость в договоре до начала работ. Закупка и доставка материалов по оптовым ценам, еженедельный фото- и видеоотчет прораба и официальная гарантия 3 года.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                                <button type="button" onclick="navigateToSection('calculator')" class="px-7 py-4 bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition-colors flex items-center gap-2.5">
+                                    Рассчитать стоимость ремонта
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                                </button>
+                                <button type="button" onclick="switchPage('portfolio', true)" class="px-7 py-4 border border-line bg-surface hover:border-steel text-ink text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition-colors">
+                                    Смотреть ДО / ПОСЛЕ
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Правая карточка с оффером -->
+                        <div class="lg:col-span-4 border border-line bg-surface p-7 sm:p-8">
+                            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-accent mb-3">Инженерный подход</div>
+                            <h2 class="font-display text-xl font-bold text-ink mb-5">Что вы получаете еще до подписания договора:</h2>
+                            <ul class="space-y-3.5 text-sm text-muted mb-7">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 border border-accent/30 bg-accent-soft text-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                    <span>Бесплатный выезд инженера с лазерным уровнем</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 border border-accent/30 bg-accent-soft text-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                    <span>Подробную смету по каждому этапу за 24 часа</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 border border-accent/30 bg-accent-soft text-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                    <span>Фиксированные сроки со штрафом за просрочку</span>
+                                </li>
+                            </ul>
+                            <button type="button" onclick="openMeasureModal()" class="w-full py-3.5 bg-ink hover:bg-accent text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors">
+                                Вызвать замерщика бесплатно
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 показателя доверия -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-line mt-12 sm:mt-16 bg-surface">
+                        <div class="p-6 sm:p-8 border-r border-b border-line">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-ink tabular">340+</div>
+                            <div class="text-xs font-semibold uppercase tracking-[0.1em] text-subtle mt-2">Сданных квартир в Алматы</div>
+                        </div>
+                        <div class="p-6 sm:p-8 border-r border-b border-line">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-accent tabular">0 ₸</div>
+                            <div class="text-xs font-semibold uppercase tracking-[0.1em] text-subtle mt-2">Скрытых доплат к смете</div>
+                        </div>
+                        <div class="p-6 sm:p-8 border-r border-b border-line">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-ink tabular">3 года</div>
+                            <div class="text-xs font-semibold uppercase tracking-[0.1em] text-subtle mt-2">Гарантия по договору</div>
+                        </div>
+                        <div class="p-6 sm:p-8 border-r border-b border-line">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-ink tabular">от 25 дней</div>
+                            <div class="text-xs font-semibold uppercase tracking-[0.1em] text-subtle mt-2">Срок сдачи объекта</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 2: ВИДЫ РЕМОНТА -->
+            <div id="types" class="py-16 sm:py-24 border-b border-line bg-canvas">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">01 / Форматы и тарифы</div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">Какие виды ремонта мы делаем</h2>
+                        </div>
+                        <p class="text-sm text-muted max-w-md">
+                            Нажмите «Рассчитать этот вариант» на любой карточке — сайт автоматически выберет нужный тариф в калькуляторе и пересчитает стоимость.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <!-- Косметический -->
+                        <div class="border border-line bg-surface p-7 flex flex-col justify-between hover:border-accent transition-colors">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-subtle">Тариф 01</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 border border-line bg-canvas text-steel">от 25 дней</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-ink mb-2">Косметический</h3>
+                                <div class="font-display text-2xl font-extrabold text-accent tabular mb-5">от 35 000 ₸<span class="text-xs font-medium text-subtle"> / м²</span></div>
+                                <ul class="space-y-2.5 text-sm text-muted border-t border-line pt-5 mb-7">
+                                    <li>• Демонтаж старых покрытий</li>
+                                    <li>• Поклейка обоев или покраска стен</li>
+                                    <li>• Укладка ламината / линолеума</li>
+                                    <li>• Натяжные потолки и плинтусы</li>
+                                    <li>• Замена розеток и светильников</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectRepairTypeFromCard('cosmetic')" class="w-full py-3 border border-line bg-surfaceAlt hover:bg-accent hover:border-accent hover:text-white text-xs font-bold uppercase tracking-[0.1em] text-ink transition-colors">
+                                Рассчитать этот вариант
+                            </button>
+                        </div>
+
+                        <!-- Капитальный -->
+                        <div class="border-2 border-accent bg-surface p-7 flex flex-col justify-between relative">
+                            <div class="absolute -top-3 left-6 px-3 py-0.5 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em]">
+                                Популярный выбор
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">Тариф 02</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">от 45 дней</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-ink mb-2">Капитальный</h3>
+                                <div class="font-display text-2xl font-extrabold text-accent tabular mb-5">от 65 000 ₸<span class="text-xs font-medium text-subtle"> / м²</span></div>
+                                <ul class="space-y-2.5 text-sm text-muted border-t border-line pt-5 mb-7">
+                                    <li>• Полный демонтаж и возведение стен</li>
+                                    <li>• Новая электрика и сантехника</li>
+                                    <li>• Стяжка пола и штукатурка по маякам</li>
+                                    <li>• Плитка, санузел под ключ</li>
+                                    <li>• Чистовая отделка всех комнат</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectRepairTypeFromCard('capital')" class="w-full py-3 bg-accent hover:bg-accent-hover text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors">
+                                Рассчитать этот вариант
+                            </button>
+                        </div>
+
+                        <!-- Евроремонт -->
+                        <div class="border border-line bg-surface p-7 flex flex-col justify-between hover:border-accent transition-colors">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-subtle">Тариф 03</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 border border-line bg-canvas text-steel">от 55 дней</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-ink mb-2">Евроремонт</h3>
+                                <div class="font-display text-2xl font-extrabold text-accent tabular mb-5">от 85 000 ₸<span class="text-xs font-medium text-subtle"> / м²</span></div>
+                                <ul class="space-y-2.5 text-sm text-muted border-t border-line pt-5 mb-7">
+                                    <li>• Идеальное выравнивание стен под покраску</li>
+                                    <li>• Современное зонирование и свет</li>
+                                    <li>• Коллекторная разводка сантехники</li>
+                                    <li>• Шумоизоляция и теплые полы</li>
+                                    <li>• Скрытые двери и теневые профили</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectRepairTypeFromCard('euro')" class="w-full py-3 border border-line bg-surfaceAlt hover:bg-accent hover:border-accent hover:text-white text-xs font-bold uppercase tracking-[0.1em] text-ink transition-colors">
+                                Рассчитать этот вариант
+                            </button>
+                        </div>
+
+                        <!-- Дизайнерский -->
+                        <div class="border border-line bg-surface p-7 flex flex-col justify-between hover:border-accent transition-colors">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-subtle">Тариф 04</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 border border-line bg-canvas text-steel">от 70 дней</span>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-ink mb-2">Дизайнерский</h3>
+                                <div class="font-display text-2xl font-extrabold text-accent tabular mb-5">от 115 000 ₸<span class="text-xs font-medium text-subtle"> / м²</span></div>
+                                <ul class="space-y-2.5 text-sm text-muted border-t border-line pt-5 mb-7">
+                                    <li>• Авторский надзор и реализация 1 в 1</li>
+                                    <li>• Крупноформатный керамогранит</li>
+                                    <li>• Сложные световые сценарии и треки</li>
+                                    <li>• Декоративные штукатурки и рейки</li>
+                                    <li>• Комплектация мебелью и декором</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectRepairTypeFromCard('designer')" class="w-full py-3 border border-line bg-surfaceAlt hover:bg-accent hover:border-accent hover:text-white text-xs font-bold uppercase tracking-[0.1em] text-ink transition-colors">
+                                Рассчитать этот вариант
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 3: ТИЗЕР ДО И ПОСЛЕ -->
+            <div class="py-16 sm:py-24 border-b border-line bg-surface">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-5">
+                            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">02 / Реальный результат</div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink mb-4">Посмотрите, как меняются квартиры ДО и ПОСЛЕ</h2>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
+                                Потяните бегунок влево или вправо, чтобы сравнить состояние гостиной во вторичном жилье до начала ремонта и после сдачи объекта под ключ.
+                            </p>
+                            <div class="grid grid-cols-3 border border-line bg-surfaceAlt mb-7">
+                                <div class="p-4 border-r border-line">
+                                    <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-subtle">Площадь</div>
+                                    <div class="font-display font-bold text-ink mt-1 tabular">24 м²</div>
+                                </div>
+                                <div class="p-4 border-r border-line">
+                                    <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-subtle">Срок</div>
+                                    <div class="font-display font-bold text-ink mt-1 tabular">38 дней</div>
+                                </div>
+                                <div class="p-4">
+                                    <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-subtle">Тариф</div>
+                                    <div class="font-display font-bold text-accent mt-1">Капитальный</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="switchPage('portfolio', true)" class="px-7 py-4 bg-ink hover:bg-accent text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors inline-flex items-center gap-2">
+                                Открыть все примеры работ
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <div class="ba-container aspect-[4/3] border border-line" data-ba-slider>
+                                <!-- ДО -->
+                                <img src="17-do-i-posle-remonta-maria-vidal-ph.webp" alt="Гостиная до ремонта" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 ba-placeholder-before -z-10 flex items-center justify-center text-xs font-bold uppercase tracking-[0.14em] text-subtle">Фото ДО</div>
+                                <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-ink/80 text-white text-[10px] font-bold uppercase tracking-[0.14em]">ДО</span>
+
+                                <!-- ПОСЛЕ -->
+                                <div class="ba-after">
+                                    <img src="18-do-i-posle-remonta-maria-vidal-ph.webp" alt="Гостиная после ремонта" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                                    <div class="absolute inset-0 ba-placeholder-after -z-10 flex items-center justify-center text-xs font-bold uppercase tracking-[0.14em] text-accent">Фото ПОСЛЕ</div>
+                                    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em]">ПОСЛЕ</span>
+                                </div>
+
+                                <!-- Ползунок -->
+                                <div class="ba-handle">
+                                    <div class="ba-knob">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 4: О КОМПАНИИ -->
+            <div id="about" class="py-16 sm:py-24 border-b border-line bg-canvas">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="max-w-2xl mb-12">
+                        <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">03 / О компании</div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink mb-4">Почему ремонт с «РемПрофи» проходит спокойно</h2>
+                        <p class="text-sm sm:text-base text-muted">Берем на себя все заботы: от замера и закупки черновых материалов до финального клининга перед заездом.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                        <div class="border border-line bg-surface p-7">
+                            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-3">Прозрачность</div>
+                            <h3 class="font-display text-xl font-bold text-ink mb-2">Оплата по факту этапов</h3>
+                            <p class="text-sm text-muted leading-relaxed">Вы не платите 100% вперед. Оплата разбита на 4 части и производится только после того, как вы приняли выполненный этап.</p>
+                        </div>
+                        <div class="border border-line bg-surface p-7">
+                            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-3">Контроль</div>
+                            <h3 class="font-display text-xl font-bold text-ink mb-2">Штатные мастера с опытом от 7 лет</h3>
+                            <p class="text-sm text-muted leading-relaxed">Узкопрофильные бригады: электрики с допуском, плиточники, маляры. Прораб контролирует объект 3 раза в неделю.</p>
+                        </div>
+                        <div class="border border-line bg-surface p-7">
+                            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-3">Экономия</div>
+                            <h3 class="font-display text-xl font-bold text-ink mb-2">Оптовые цены на материалы</h3>
+                            <p class="text-sm text-muted leading-relaxed">Партнерские скидки до 18% у проверенных поставщиков Алматы. Все чеки и накладные передаем вам в личный чат.</p>
+                        </div>
+                    </div>
+
+                    <!-- 5 этапов работы -->
+                    <div class="border border-line bg-surface p-7 sm:p-10">
+                        <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-subtle mb-6">Как мы работаем — 5 простых шагов</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                            <div class="border-t-2 border-accent pt-4">
+                                <div class="font-display text-2xl font-extrabold text-accent tabular mb-2">01</div>
+                                <div class="font-bold text-sm text-ink mb-1">Заявка и замер</div>
+                                <p class="text-xs text-muted">Инженер приезжает с лазерным уровнем и фиксирует все параметры.</p>
+                            </div>
+                            <div class="border-t-2 border-line pt-4">
+                                <div class="font-display text-2xl font-extrabold text-ink tabular mb-2">02</div>
+                                <div class="font-bold text-sm text-ink mb-1">Смета и договор</div>
+                                <p class="text-xs text-muted">Рассчитываем точную сумму, фиксируем сроки и гарантию 3 года.</p>
+                            </div>
+                            <div class="border-t-2 border-line pt-4">
+                                <div class="font-display text-2xl font-extrabold text-ink tabular mb-2">03</div>
+                                <div class="font-bold text-sm text-ink mb-1">Черновые работы</div>
+                                <p class="text-xs text-muted">Демонтаж, перегородки, электрика, сантехника, стяжка и штукатурка.</p>
+                            </div>
+                            <div class="border-t-2 border-line pt-4">
+                                <div class="font-display text-2xl font-extrabold text-ink tabular mb-2">04</div>
+                                <div class="font-bold text-sm text-ink mb-1">Чистовая отделка</div>
+                                <p class="text-xs text-muted">Плитка, покраска/обои, полы, двери, монтаж света и сантехники.</p>
+                            </div>
+                            <div class="border-t-2 border-line pt-4">
+                                <div class="font-display text-2xl font-extrabold text-ink tabular mb-2">05</div>
+                                <div class="font-bold text-sm text-ink mb-1">Клининг и сдача</div>
+                                <p class="text-xs text-muted">Уборка после ремонта, вывоз мусора и передача ключей.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 5: ОТЗЫВЫ -->
+            <div id="reviews" class="py-16 sm:py-24 border-b border-line bg-surface">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="max-w-2xl mb-12">
+                        <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">04 / Отзывы клиентов</div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink">Что говорят владельцы квартир в Алматы</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <article class="border border-line bg-surfaceAlt p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="text-accent text-sm tracking-widest mb-4">★★★★★</div>
+                                <p class="text-sm text-ink leading-relaxed mb-6">
+                                    «Очень переживали, что смета вырастет по ходу ремонта, как это было у друзей с частной бригадой. В РемПрофи всё зафиксировали в договоре: ни одного тенге сверх согласованного бюджета не доплатили. Сдали на 4 дня раньше срока!»
+                                </p>
+                            </div>
+                            <div class="border-t border-line pt-4 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Айгуль и Дамир К.</div>
+                                    <div class="text-xs text-subtle">ЖК Esentai City • 84 м²</div>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-1 border border-line bg-surface text-steel">Смета 100%</span>
+                            </div>
+                        </article>
+
+                        <article class="border border-line bg-surfaceAlt p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="text-accent text-sm tracking-widest mb-4">★★★★★</div>
+                                <p class="text-sm text-ink leading-relaxed mb-6">
+                                    «Делали капитальный ремонт в хрущёвке. Я живу в Астане и контролировал всё удалённо: прораб каждую пятницу присылал подробный видеоотчёт и чеки на материалы. Приехал на приёмку — идеально ровные стены и идеальная плитка.»
+                                </p>
+                            </div>
+                            <div class="border-t border-line pt-4 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Тимур Садыков</div>
+                                    <div class="text-xs text-subtle">ул. Абая • 52 м²</div>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-1 border border-line bg-surface text-steel">Качество</span>
+                            </div>
+                        </article>
+
+                        <article class="border border-line bg-surfaceAlt p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="text-accent text-sm tracking-widest mb-4">★★★★★</div>
+                                <p class="text-sm text-ink leading-relaxed mb-6">
+                                    «Заказывали евроремонт в новостройке. Ребята помогли с грамотной разводкой электрики и подсказали, как сэкономить на черновых материалах без потери качества. После сдачи даже строительную пыль полностью убрали.»
+                                </p>
+                            </div>
+                            <div class="border-t border-line pt-4 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Елена Морозова</div>
+                                    <div class="text-xs text-subtle">ЖК Rams City • 68 м²</div>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-1 border border-line bg-surface text-steel">В срок</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 6: КАЛЬКУЛЯТОР -->
+            <div id="calculator" class="py-16 sm:py-24 bg-canvas">
+                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="max-w-2xl mb-12">
+                        <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">05 / Онлайн-расчет</div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-ink mb-3">Калькулятор стоимости ремонта</h2>
+                        <p class="text-sm sm:text-base text-muted">Узнайте предварительный бюджет и сроки ремонта вашей квартиры в тенге (₸) за 30 секунд.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 border border-line bg-surface">
+                        <!-- Левая панель: параметры -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-line space-y-8">
+                            <!-- 1. Вид ремонта -->
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-[0.14em] text-ink mb-3">1. Выберите вид ремонта</div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <button type="button" data-type="cosmetic" class="type-btn p-4 border border-line bg-surfaceAlt text-left hover:border-steel transition-all">
+                                        <span class="block font-bold text-sm text-ink">Косметический</span>
+                                        <span class="block text-[11px] text-subtle mt-1 tabular">35 000 ₸/м²</span>
+                                    </button>
+                                    <button type="button" data-type="capital" class="type-btn p-4 border border-accent bg-accent-soft text-left transition-all">
+                                        <span class="block font-bold text-sm text-ink">Капитальный</span>
+                                        <span class="block text-[11px] text-accent font-semibold mt-1 tabular">65 000 ₸/м²</span>
+                                    </button>
+                                    <button type="button" data-type="euro" class="type-btn p-4 border border-line bg-surfaceAlt text-left hover:border-steel transition-all">
+                                        <span class="block font-bold text-sm text-ink">Евроремонт</span>
+                                        <span class="block text-[11px] text-subtle mt-1 tabular">85 000 ₸/м²</span>
+                                    </button>
+                                    <button type="button" data-type="designer" class="type-btn p-4 border border-line bg-surfaceAlt text-left hover:border-steel transition-all">
+                                        <span class="block font-bold text-sm text-ink">Дизайнерский</span>
+                                        <span class="block text-[11px] text-subtle mt-1 tabular">115 000 ₸/м²</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Тип жилья -->
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-[0.14em] text-ink mb-3">2. Тип жилья</div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" data-obj="newbuild" class="obj-btn py-3.5 px-4 border border-accent bg-accent-soft text-ink text-xs font-bold uppercase tracking-[0.1em] transition-all">
+                                        Новостройка
+                                    </button>
+                                    <button type="button" data-obj="secondary" class="obj-btn py-3.5 px-4 border border-line bg-surfaceAlt text-muted hover:border-steel text-xs font-bold uppercase tracking-[0.1em] transition-all">
+                                        Вторичное жилье (+12%)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 3. Площадь -->
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-[0.14em] text-ink">3. Площадь квартиры</span>
+                                    <div class="flex items-center border border-line bg-surfaceAlt">
+                                        <input type="number" id="areaInput" min="25" max="200" value="70" class="w-20 px-3 py-1.5 bg-transparent text-right font-display font-bold text-ink tabular focus:outline-none">
+                                        <span class="pr-3 text-xs font-bold text-subtle">м²</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="areaRange" min="25" max="200" value="70" class="arch-range">
+                                <div class="flex justify-between text-[11px] text-subtle tabular mt-2">
+                                    <span>25 м²</span>
+                                    <span>100 м²</span>
+                                    <span>200 м²</span>
+                                </div>
+                            </div>
+
+                            <!-- 4. Доп. опции -->
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-[0.14em] text-ink mb-3">4. Дополнительные опции</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="flex items-center gap-3 p-3.5 border border-line bg-surfaceAlt cursor-pointer hover:border-accent transition-colors">
+                                        <input type="checkbox" id="optMaterials" checked class="w-4 h-4 accent-blue-600">
+                                        <span class="text-xs font-medium text-ink">Черновые материалы под ключ</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 border border-line bg-surfaceAlt cursor-pointer hover:border-accent transition-colors">
+                                        <input type="checkbox" id="optDesign" class="w-4 h-4 accent-blue-600">
+                                        <span class="text-xs font-medium text-ink">Дизайн-проект (+12 000 ₸/м²)</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 border border-line bg-surfaceAlt cursor-pointer hover:border-accent transition-colors">
+                                        <input type="checkbox" id="optCleaning" class="w-4 h-4 accent-blue-600">
+                                        <span class="text-xs font-medium text-ink">Финальный клининг (+1 200 ₸/м²)</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 border border-line bg-surfaceAlt cursor-pointer hover:border-accent transition-colors">
+                                        <input type="checkbox" id="optTrash" class="w-4 h-4 accent-blue-600">
+                                        <span class="text-xs font-medium text-ink">Вывоз мусора (+65 000 ₸)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая панель: результат + форма -->
+                        <div class="lg:col-span-5 p-6 sm:p-10 bg-surfaceAlt flex flex-col justify-between">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-subtle mb-2">Предварительная смета</div>
+                                <div id="calcTotal" class="font-display text-3xl sm:text-4xl font-extrabold text-accent tabular mb-1">0 ₸</div>
+                                <div class="text-xs text-muted mb-6">Ориентировочный срок: <strong id="calcDuration" class="text-ink tabular">~68 дней</strong></div>
+
+                                <div class="space-y-2.5 text-sm border-y border-line py-4 mb-6">
+                                    <div class="flex justify-between">
+                                        <span class="text-muted">Стоимость работ:</span>
+                                        <span id="calcWork" class="font-semibold text-ink tabular">0 ₸</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-muted">Черновые материалы:</span>
+                                        <span id="calcMaterials" class="font-semibold text-ink tabular">0 ₸</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-muted">Доп. опции:</span>
+                                        <span id="calcOptions" class="font-semibold text-ink tabular">0 ₸</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="calcLeadForm" class="space-y-3">
+                                <div class="text-xs font-bold uppercase tracking-[0.12em] text-ink">Закрепить цену и получить точную смету</div>
+                                <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 bg-surface border border-line text-sm text-ink placeholder-subtle focus:border-accent focus:outline-none">
+                                <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 bg-surface border border-line text-sm text-ink placeholder-subtle focus:border-accent focus:outline-none tabular">
+                                <button type="submit" class="w-full py-3.5 bg-ink hover:bg-accent text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors">
+                                    Получить точную смету
+                                </button>
+                                <p id="calcSuccess" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-3">
+                                    Заявка принята! Мы закрепили за вами расчет и свяжемся в течение 15 минут.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА 2: ПРИМЕРЫ РАБОТ (ДО / ПОСЛЕ) ==================== -->
+        <section id="page-portfolio" class="hidden fade-in py-12 sm:py-16 bg-canvas">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <!-- Заголовок -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-line mb-12">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">01 / Сравнение ДО и ПОСЛЕ</div>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.02em] text-ink">Примеры работ ДО и ПОСЛЕ</h1>
+                        <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+                            Сравните готовый кейс №1, а в слотах №2 и №3 загрузите собственные фотографии ДО и ПОСЛЕ прямо с устройства для теста слайдера.
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchPage('home', true)" class="px-5 py-3 border border-line bg-surface hover:border-steel text-xs font-bold uppercase tracking-[0.1em] text-ink transition-colors shrink-0">
+                        ← Вернуться на главную
+                    </button>
+                </div>
+
+                <!-- Кейс №1: Полное преображение гостиной -->
+                <div class="border border-line bg-surface p-6 sm:p-8 mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">Кейс №1 • Вторичное жилье</span>
+                            <h2 class="font-display text-2xl font-bold text-ink mt-1">Полное преображение гостиной</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                            <span class="px-3 py-1 border border-line bg-canvas text-ink tabular">24 м²</span>
+                            <span class="px-3 py-1 border border-line bg-canvas text-ink tabular">38 дней</span>
+                            <span class="px-3 py-1 border border-accent/30 bg-accent-soft text-accent">Капитальный</span>
+                        </div>
+                    </div>
+                    <div class="ba-container aspect-[16/9] max-h-[520px] border border-line" data-ba-slider>
+                        <img src="17-do-i-posle-remonta-maria-vidal-ph.webp" alt="Кейс 1 ДО" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 ba-placeholder-before -z-10 flex items-center justify-center text-xs font-bold uppercase tracking-[0.14em] text-subtle">Кейс №1 — ДО</div>
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-ink/80 text-white text-[10px] font-bold uppercase tracking-[0.14em]">ДО</span>
+                        <div class="ba-after">
+                            <img src="18-do-i-posle-remonta-maria-vidal-ph.webp" alt="Кейс 1 ПОСЛЕ" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 ba-placeholder-after -z-10 flex items-center justify-center text-xs font-bold uppercase tracking-[0.14em] text-accent">Кейс №1 — ПОСЛЕ</div>
+                            <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em]">ПОСЛЕ</span>
+                        </div>
+                        <div class="ba-handle">
+                            <div class="ba-knob">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Слоты №2 и №3 с локальной загрузкой фото через FileReader -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
+                    <!-- Слот №2 -->
+                    <div class="border border-line bg-surface p-6">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-subtle">Слот для теста</span>
+                                <h3 class="font-display text-xl font-bold text-ink">Кейс №2 — ваши фото</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <label class="cursor-pointer px-3 py-1.5 border border-line bg-surfaceAlt hover:border-steel text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-colors">
+                                    Фото ДО
+                                    <input type="file" accept="image/*" class="hidden" onchange="loadSlotImage(event, 2, 'before')">
+                                </label>
+                                <label class="cursor-pointer px-3 py-1.5 border border-accent bg-accent-soft hover:bg-accent hover:text-white text-[10px] font-bold uppercase tracking-[0.1em] text-accent transition-colors">
+                                    Фото ПОСЛЕ
+                                    <input type="file" accept="image/*" class="hidden" onchange="loadSlotImage(event, 2, 'after')">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="ba-container aspect-[4/3] border border-line" data-ba-slider>
+                            <img id="slot-img-before-2" src="" alt="Кейс 2 ДО" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <div id="slot-placeholder-before-2" class="absolute inset-0 ba-placeholder-before flex flex-col items-center justify-center p-4 text-center">
+                                <span class="text-xs font-bold uppercase tracking-[0.14em] text-steel">Слот ДО (Кейс №2)</span>
+                                <span class="text-[11px] text-subtle mt-1">Нажмите «Фото ДО» выше</span>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 bg-ink/80 text-white text-[10px] font-bold uppercase tracking-[0.14em]">ДО</span>
+                            <div class="ba-after">
+                                <img id="slot-img-after-2" src="" alt="Кейс 2 ПОСЛЕ" class="hidden absolute inset-0 w-full h-full object-cover">
+                                <div id="slot-placeholder-after-2" class="absolute inset-0 ba-placeholder-after flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="text-xs font-bold uppercase tracking-[0.14em] text-accent">Слот ПОСЛЕ (Кейс №2)</span>
+                                    <span class="text-[11px] text-subtle mt-1">Нажмите «Фото ПОСЛЕ» выше</span>
+                                </div>
+                                <span class="absolute top-3 right-3 z-10 px-2.5 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em]">ПОСЛЕ</span>
+                            </div>
+                            <div class="ba-handle">
+                                <div class="ba-knob">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Слот №3 -->
+                    <div class="border border-line bg-surface p-6">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-subtle">Слот для теста</span>
+                                <h3 class="font-display text-xl font-bold text-ink">Кейс №3 — ваши фото</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <label class="cursor-pointer px-3 py-1.5 border border-line bg-surfaceAlt hover:border-steel text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-colors">
+                                    Фото ДО
+                                    <input type="file" accept="image/*" class="hidden" onchange="loadSlotImage(event, 3, 'before')">
+                                </label>
+                                <label class="cursor-pointer px-3 py-1.5 border border-accent bg-accent-soft hover:bg-accent hover:text-white text-[10px] font-bold uppercase tracking-[0.1em] text-accent transition-colors">
+                                    Фото ПОСЛЕ
+                                    <input type="file" accept="image/*" class="hidden" onchange="loadSlotImage(event, 3, 'after')">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="ba-container aspect-[4/3] border border-line" data-ba-slider>
+                            <img id="slot-img-before-3" src="" alt="Кейс 3 ДО" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <div id="slot-placeholder-before-3" class="absolute inset-0 ba-placeholder-before flex flex-col items-center justify-center p-4 text-center">
+                                <span class="text-xs font-bold uppercase tracking-[0.14em] text-steel">Слот ДО (Кейс №3)</span>
+                                <span class="text-[11px] text-subtle mt-1">Нажмите «Фото ДО» выше</span>
+                            </div>
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 bg-ink/80 text-white text-[10px] font-bold uppercase tracking-[0.14em]">ДО</span>
+                            <div class="ba-after">
+                                <img id="slot-img-after-3" src="" alt="Кейс 3 ПОСЛЕ" class="hidden absolute inset-0 w-full h-full object-cover">
+                                <div id="slot-placeholder-after-3" class="absolute inset-0 ba-placeholder-after flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="text-xs font-bold uppercase tracking-[0.14em] text-accent">Слот ПОСЛЕ (Кейс №3)</span>
+                                    <span class="text-[11px] text-subtle mt-1">Нажмите «Фото ПОСЛЕ» выше</span>
+                                </div>
+                                <span class="absolute top-3 right-3 z-10 px-2.5 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.14em]">ПОСЛЕ</span>
+                            </div>
+                            <div class="ba-handle">
+                                <div class="ba-knob">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Галерея: Портфолио хрущёвок после ремонта -->
+                <div class="pt-14 border-t border-line">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent mb-3">02 / Реализованные объекты</div>
+                            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.02em] text-ink">
+                                Портфолио: хрущёвки после ремонта
+                            </h2>
+                            <p class="text-sm text-muted mt-2 max-w-2xl">
+                                Нажмите на любую фотографию, чтобы открыть её в полном размере с описанием решений.
+                            </p>
+                        </div>
+
+                        <!-- Фильтры -->
+                        <div class="flex flex-wrap gap-2" id="khrushchevFilters">
+                            <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-accent bg-accent text-white transition-colors">Все</button>
+                            <button type="button" data-filter="kitchen-living" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-line bg-surfaceAlt text-steel hover:border-steel transition-colors">Кухня-гостиная</button>
+                            <button type="button" data-filter="living" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-line bg-surfaceAlt text-steel hover:border-steel transition-colors">Гостиная</button>
+                            <button type="button" data-filter="bedroom" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-line bg-surfaceAlt text-steel hover:border-steel transition-colors">Спальня</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Карточка 1 -->
+                        <article class="portfolio-card border border-line bg-surface flex flex-col justify-between group" data-category="kitchen-living">
+                            <div>
+                                <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt cursor-zoom-in border-b border-line"
+                                     onclick="openLightbox('6230656.avif', 'Кухня-гостиная с островом из стеклоблоков', 'Смелое зонирование хрущёвки: винно-красные фасады, фартук с винтажным зеркалом, остров из бирюзовых стеклоблоков и латунный свет.')">
+                                    <img src="6230656.avif" alt="Кухня-гостиная с островом из стеклоблоков" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">Хрущёвка</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-steel">Евроремонт</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-subtle tabular">28 м²</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-ink mb-2">Кухня-гостиная с островом из стеклоблоков</h3>
+                                    <p class="text-xs text-muted leading-relaxed">Винно-красные фасады, фартук с зеркалом, остров из стеклоблоков и орнаментальная плитка.</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <button type="button" onclick="openMeasureModal('Кухня-гостиная с островом из стеклоблоков (28 м²)')" class="w-full py-2.5 border border-line bg-surfaceAlt hover:border-accent hover:text-accent text-xs font-bold uppercase tracking-[0.1em] text-steel transition-colors">
+                                    Хочу такой ремонт
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка 2 -->
+                        <article class="portfolio-card border border-line bg-surface flex flex-col justify-between group" data-category="living">
+                            <div>
+                                <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt cursor-zoom-in border-b border-line"
+                                     onclick="openLightbox('6256277.avif', 'Светлая гостиная с угловым остеклением', 'Уютное пространство с терракотовым диваном, деревянным шкафом-витриной и паркетом «ёлочка».')">
+                                    <img src="6256277.avif" alt="Светлая гостиная с угловым остеклением" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">Хрущёвка</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-steel">Дизайнерский</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-subtle tabular">22 м²</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-ink mb-2">Светлая гостиная с угловым остеклением</h3>
+                                    <p class="text-xs text-muted leading-relaxed">Терракотовый диван, шкаф-витрина, паркет «ёлочка» и авторский декор.</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <button type="button" onclick="openMeasureModal('Светлая гостиная с угловым остеклением (22 м²)')" class="w-full py-2.5 border border-line bg-surfaceAlt hover:border-accent hover:text-accent text-xs font-bold uppercase tracking-[0.1em] text-steel transition-colors">
+                                    Хочу такой ремонт
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка 3 -->
+                        <article class="portfolio-card border border-line bg-surface flex flex-col justify-between group" data-category="bedroom">
+                            <div>
+                                <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt cursor-zoom-in border-b border-line"
+                                     onclick="openLightbox('6282012.avif', 'Спальня в шалфейных тонах', 'Двухцветная окраска стен, фигурное изголовье, встроенное бюро и арочное зеркало.')">
+                                    <img src="6282012.avif" alt="Спальня в шалфейных тонах" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">Хрущёвка</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-steel">Капитальный</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-subtle tabular">16 м²</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-ink mb-2">Спальня в шалфейных тонах</h3>
+                                    <p class="text-xs text-muted leading-relaxed">Двухцветная окраска стен, встроенный туалетный столик-бюро и мягкая подсветка.</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <button type="button" onclick="openMeasureModal('Спальня в шалфейных тонах (16 м²)')" class="w-full py-2.5 border border-line bg-surfaceAlt hover:border-accent hover:text-accent text-xs font-bold uppercase tracking-[0.1em] text-steel transition-colors">
+                                    Хочу такой ремонт
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка 4 -->
+                        <article class="portfolio-card border border-line bg-surface flex flex-col justify-between group" data-category="bedroom">
+                            <div>
+                                <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt cursor-zoom-in border-b border-line"
+                                     onclick="openLightbox('6169374.avif', 'Спальня с изумрудной акцентной стеной', 'Классические молдинги, латунные подвесные светильники и встроенный шкаф до потолка.')">
+                                    <img src="6169374.avif" alt="Спальня с изумрудной акцентной стеной" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">Хрущёвка</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-steel">Дизайнерский</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-subtle tabular">18 м²</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-ink mb-2">Спальня с изумрудной стеной</h3>
+                                    <p class="text-xs text-muted leading-relaxed">Молдинги на глубоком зелёном фоне, латунные светильники и открытые деревянные полки.</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <button type="button" onclick="openMeasureModal('Спальня с изумрудной стеной (18 м²)')" class="w-full py-2.5 border border-line bg-surfaceAlt hover:border-accent hover:text-accent text-xs font-bold uppercase tracking-[0.1em] text-steel transition-colors">
+                                    Хочу такой ремонт
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка 5 -->
+                        <article class="portfolio-card border border-line bg-surface flex flex-col justify-between group" data-category="kitchen-living">
+                            <div>
+                                <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt cursor-zoom-in border-b border-line"
+                                     onclick="openLightbox('6183499.avif', 'Кухня-студия с кобальтовой аркой', 'Глубокий синий портал с аркой, терракотовый фартук и встроенная техника.')">
+                                    <img src="6183499.avif" alt="Кухня-студия с кобальтовой аркой" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-accent/30 bg-accent-soft text-accent">Хрущёвка</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-steel">Евроремонт</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-line bg-canvas text-subtle tabular">24 м²</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-ink mb-2">Кухня-студия с кобальтовой аркой</h3>
+                                    <p class="text-xs text-muted leading-relaxed">Синий портал с аркой, терракотовая плитка и компактная обеденная зона.</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <button type="button" onclick="openMeasureModal('Кухня-студия с кобальтовой аркой (24 м²)')" class="w-full py-2.5 border border-line bg-surfaceAlt hover:border-accent hover:text-accent text-xs font-bold uppercase tracking-[0.1em] text-steel transition-colors">
+                                    Хочу такой ремонт
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-surface border-t border-line py-10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <div class="font-display font-extrabold text-base tracking-[0.14em] text-ink uppercase">РемПрофи</div>
+                    <p class="text-xs text-subtle mt-1">Ремонт квартир под ключ в Алматы • Работаем по договору</p>
+                </div>
+                <div class="flex flex-wrap gap-5 text-xs font-medium uppercase tracking-[0.1em] text-muted">
+                    <button type="button" onclick="switchPage('home', true)" class="hover:text-accent transition-colors">Главная</button>
+                    <button type="button" onclick="switchPage('portfolio', true)" class="hover:text-accent transition-colors">ДО / ПОСЛЕ</button>
+                    <button type="button" onclick="navigateToSection('types')" class="hover:text-accent transition-colors">Виды ремонта</button>
+                    <button type="button" onclick="navigateToSection('calculator')" class="text-accent font-semibold hover:text-accent-hover transition-colors">Калькулятор</button>
+                </div>
+                <div class="text-left md:text-right">
+                    <a href="tel:+77001234567" class="text-sm font-bold text-ink tabular hover:text-accent transition-colors">+7 (700) 123-45-67</a>
+                    <div class="text-[11px] text-subtle mt-0.5">© 2026 РемПрофи. Все права защищены.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ЗАМЕРА ==================== -->
+    <div id="measureModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-sm" onclick="if (event.target === this) closeMeasureModal();">
+        <div class="relative w-full max-w-md border border-line bg-surface p-7 sm:p-8 shadow-2xl">
+            <button type="button" onclick="closeMeasureModal()" class="absolute top-4 right-4 text-subtle hover:text-ink transition-colors" aria-label="Закрыть">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-accent mb-2">Бесплатный выезд</div>
+            <h3 class="font-display text-2xl font-extrabold text-ink mb-2">Записаться на бесплатный замер</h3>
+            <p class="text-xs text-muted mb-6">Проведем лазерный замер и подготовим точную смету с фиксацией стоимости за 24 часа.</p>
+            <form id="modalForm" class="space-y-3.5">
+                <input type="text" id="modalName" required placeholder="Ваше имя" class="w-full px-4 py-3 bg-surfaceAlt border border-line text-sm text-ink placeholder-subtle focus:border-accent focus:outline-none">
+                <input type="tel" id="modalPhone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 bg-surfaceAlt border border-line text-sm text-ink placeholder-subtle focus:border-accent focus:outline-none tabular">
+                <textarea id="modalComment" rows="3" placeholder="Адрес / ЖК или комментарий (необязательно)" class="w-full px-4 py-3 bg-surfaceAlt border border-line text-sm text-ink placeholder-subtle focus:border-accent focus:outline-none resize-none"></textarea>
+                <button type="submit" class="w-full py-3.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors">
+                    Заказать бесплатный замер
+                </button>
+                <p id="modalSuccess" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-3">
+                    Спасибо! Инженер свяжется с вами для согласования удобного времени выезда.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ЛАЙТБОКС ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6 bg-ink/80 backdrop-blur-sm" onclick="if (event.target === this) closeLightbox();">
+        <div class="relative w-full max-w-4xl border border-line bg-surface shadow-2xl overflow-hidden">
+            <button type="button" onclick="closeLightbox()" class="absolute top-3 right-3 z-20 w-9 h-9 bg-surface/95 border border-line flex items-center justify-center text-ink hover:border-accent hover:text-accent transition-colors" aria-label="Закрыть просмотр">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="bg-ink flex items-center justify-center max-h-[68vh] overflow-hidden">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full max-h-[68vh] object-contain">
+            </div>
+            <div class="p-5 sm:p-6 border-t border-line bg-surface">
+                <h4 id="lightboxTitle" class="font-display text-lg sm:text-xl font-bold text-ink"></h4>
+                <p id="lightboxDesc" class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЧИСТЫЙ JAVASCRIPT ==================== -->
+    <script>
+        let currentPage = 'home';
+
+        function switchPage(page, scrollToTop = false) {
+            const pageHome = document.getElementById('page-home');
+            const pagePortfolio = document.getElementById('page-portfolio');
+            if (!pageHome || !pagePortfolio) return;
+
+            currentPage = page;
+            if (page === 'home') {
+                pageHome.classList.remove('hidden');
+                pagePortfolio.classList.add('hidden');
+            } else {
+                pageHome.classList.add('hidden');
+                pagePortfolio.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.nav === page) {
+                    btn.className = 'nav-tab px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] transition-all bg-surface text-ink shadow-sm';
+                } else {
+                    btn.className = 'nav-tab px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] transition-all text-muted hover:text-ink';
+                }
+            });
+
+            if (scrollToTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            const scrollFn = () => {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            };
+            if (currentPage !== 'home') {
+                switchPage('home', false);
+                setTimeout(scrollFn, 60);
+            } else {
+                scrollFn();
+            }
+        }
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+        function closeMobileMenu() {
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+        }
+
+        // Модальное окно замера
+        const measureModal = document.getElementById('measureModal');
+        function openMeasureModal(prefillComment = '') {
+            if (!measureModal) return;
+            const commentInput = document.getElementById('modalComment');
+            if (prefillComment && commentInput) {
+                commentInput.value = `Интересует: ${prefillComment}`;
+            }
+            measureModal.classList.remove('hidden');
+            measureModal.classList.add('flex');
+        }
+        function closeMeasureModal() {
+            if (!measureModal) return;
+            measureModal.classList.add('hidden');
+            measureModal.classList.remove('flex');
+        }
+
+        const modalForm = document.getElementById('modalForm');
+        if (modalForm) {
+            modalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const successEl = document.getElementById('modalSuccess');
+                if (successEl) successEl.classList.remove('hidden');
+                setTimeout(() => {
+                    modalForm.reset();
+                    if (successEl) successEl.classList.add('hidden');
+                    closeMeasureModal();
+                }, 2500);
+            });
+        }
+
+        // Лайтбокс
+        const lightboxModal = document.getElementById('lightboxModal');
+        function openLightbox(src, title, desc) {
+            if (!lightboxModal) return;
+            const img = document.getElementById('lightboxImg');
+            const t = document.getElementById('lightboxTitle');
+            const d = document.getElementById('lightboxDesc');
+            if (img) { img.src = src; img.alt = title; }
+            if (t) t.textContent = title;
+            if (d) d.textContent = desc;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+        function closeLightbox() {
+            if (!lightboxModal) return;
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeMeasureModal();
+            }
+        });
+
+        // Локальная загрузка фото в слоты №2 и №3
+        function loadSlotImage(event, slotNum, side) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(`slot-img-${side}-${slotNum}`);
+                const phEl = document.getElementById(`slot-placeholder-${side}-${slotNum}`);
+                if (imgEl) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                }
+                if (phEl) phEl.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Интерактивные слайдеры ДО / ПОСЛЕ
+        document.querySelectorAll('[data-ba-slider]').forEach(container => {
+            const after = container.querySelector('.ba-after');
+            const handle = container.querySelector('.ba-handle');
+            if (!after || !handle) return;
+
+            let isDragging = false;
+            const setPos = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                if (!rect.width) return;
+                let pct = ((clientX - rect.left) / rect.width) * 100;
+                pct = Math.max(0, Math.min(100, pct));
+                after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+                handle.style.left = `${pct}%`;
+            };
+
+            container.addEventListener('mousedown', (e) => { isDragging = true; setPos(e.clientX); });
+            window.addEventListener('mousemove', (e) => { if (isDragging) setPos(e.clientX); });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length) { isDragging = true; setPos(e.touches[0].clientX); }
+            }, { passive: true });
+            container.addEventListener('touchmove', (e) => {
+                if (isDragging && e.touches.length) setPos(e.touches[0].clientX);
+            }, { passive: true });
+            container.addEventListener('touchend', () => { isDragging = false; });
+        });
+
+        // Фильтры портфолио хрущёвок
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-line bg-surfaceAlt text-steel hover:border-steel transition-colors';
+                });
+                btn.className = 'filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] border border-accent bg-accent text-white transition-colors';
+
+                document.querySelectorAll('.portfolio-card').forEach(card => {
+                    const cat = card.dataset.category || '';
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Интерактивный калькулятор в тенге (₸)
+        const calcState = {
+            type: 'capital',
+            obj: 'newbuild',
+            area: 70
+        };
+
+        const repairRates = {
+            cosmetic: { work: 35000, mat: 14000, daysBase: 20, daysPerSqm: 0.35 },
+            capital:  { work: 65000, mat: 22000, daysBase: 35, daysPerSqm: 0.47 },
+            euro:     { work: 85000, mat: 28000, daysBase: 45, daysPerSqm: 0.52 },
+            designer: { work: 115000, mat: 38000, daysBase: 55, daysPerSqm: 0.60 }
+        };
+
+        const objMult = {
+            newbuild: 1.0,
+            secondary: 1.12
+        };
+
+        const formatKzt = (num) => new Intl.NumberFormat('ru-RU').format(Math.round(num)) + ' ₸';
+
+        function calculate() {
+            const totalEl = document.getElementById('calcTotal');
+            if (!totalEl) return;
+
+            const rate = repairRates[calcState.type] || repairRates.capital;
+            const mult = objMult[calcState.obj] || 1.0;
+            const area = calcState.area;
+
+            const optMaterials = document.getElementById('optMaterials');
+            const optDesign = document.getElementById('optDesign');
+            const optCleaning = document.getElementById('optCleaning');
+            const optTrash = document.getElementById('optTrash');
+
+            const workCost = rate.work * area * mult;
+            const matCost = (optMaterials && optMaterials.checked) ? (rate.mat * area * mult) : 0;
+
+            let optionsCost = 0;
+            if (optDesign && optDesign.checked) optionsCost += 12000 * area;
+            if (optCleaning && optCleaning.checked) optionsCost += 1200 * area;
+            if (optTrash && optTrash.checked) optionsCost += 65000;
+
+            const total = workCost + matCost + optionsCost;
+            const days = Math.round(rate.daysBase + area * rate.daysPerSqm);
+            const weeks = Math.max(1, Math.round(days / 7));
+
+            const workEl = document.getElementById('calcWork');
+            const matEl = document.getElementById('calcMaterials');
+            const optEl = document.getElementById('calcOptions');
+            const durEl = document.getElementById('calcDuration');
+
+            if (workEl) workEl.textContent = formatKzt(workCost);
+            if (matEl) matEl.textContent = formatKzt(matCost);
+            if (optEl) optEl.textContent = formatKzt(optionsCost);
+            totalEl.textContent = formatKzt(total);
+            if (durEl) durEl.textContent = `~${days} дней (${weeks} нед.)`;
+        }
+
+        function setRepairTypeUI(type) {
+            calcState.type = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                const priceSpan = btn.querySelector('span:last-child');
+                if (btn.dataset.type === type) {
+                    btn.className = 'type-btn p-4 border border-accent bg-accent-soft text-left transition-all';
+                    if (priceSpan) priceSpan.className = 'block text-[11px] text-accent font-semibold mt-1 tabular';
+                } else {
+                    btn.className = 'type-btn p-4 border border-line bg-surfaceAlt text-left hover:border-steel transition-all';
+                    if (priceSpan) priceSpan.className = 'block text-[11px] text-subtle mt-1 tabular';
+                }
+            });
+            calculate();
+        }
+
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => setRepairTypeUI(btn.dataset.type));
+        });
+
+        function selectRepairTypeFromCard(type) {
+            setRepairTypeUI(type);
+            navigateToSection('calculator');
+        }
+
+        document.querySelectorAll('.obj-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.obj-btn').forEach(b => {
+                    b.className = 'obj-btn py-3.5 px-4 border border-line bg-surfaceAlt text-muted hover:border-steel text-xs font-bold uppercase tracking-[0.1em] transition-all';
+                });
+                btn.className = 'obj-btn py-3.5 px-4 border border-accent bg-accent-soft text-ink text-xs font-bold uppercase tracking-[0.1em] transition-all';
+                calcState.obj = btn.dataset.obj;
+                calculate();
+            });
+        });
+
+        const areaRange = document.getElementById('areaRange');
+        const areaInput = document.getElementById('areaInput');
+        if (areaRange && areaInput) {
+            areaRange.addEventListener('input', () => {
+                areaInput.value = areaRange.value;
+                calcState.area = Number(areaRange.value);
+                calculate();
+            });
+            areaInput.addEventListener('input', () => {
+                let val = Number(areaInput.value);
+                if (isNaN(val)) val = 25;
+                val = Math.max(25, Math.min(200, val));
+                areaRange.value = val;
+                calcState.area = val;
+                calculate();
+            });
+        }
+
+        ['optDesign', 'optMaterials', 'optCleaning', 'optTrash'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', calculate);
+        });
+
+        const calcLeadForm = document.getElementById('calcLeadForm');
+        if (calcLeadForm) {
+            calcLeadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const successEl = document.getElementById('calcSuccess');
+                if (successEl) successEl.classList.remove('hidden');
+                setTimeout(() => {
+                    calcLeadForm.reset();
+                    const optMat = document.getElementById('optMaterials');
+                    if (optMat) optMat.checked = true;
+                    if (successEl) successEl.classList.add('hidden');
+                    calculate();
+                }, 3500);
+            });
+        }
+
+        // Первичный расчет при загрузке
+        calculate();
+    </script>
+</body>
+</html>
