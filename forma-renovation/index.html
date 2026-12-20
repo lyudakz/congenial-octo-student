@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e5df"><meta name="description" content="FORMA — ремонт квартир под ключ в Алматы. Рассчитайте предварительную стоимость и выберите свой формат ремонта."><title>FORMA — Ремонт квартир под ключ</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="enhancements.css"></head>
+<body>
+<header class="header">
+  <a href="#top" class="brand" aria-label="FORMA — на главную"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a>
+  <span class="brand-detail">АРХИТЕКТУРА<br>ВАШЕГО ДОМА</span>
+  <nav id="nav" aria-label="Главное меню"><a href="#top" class="nav-current" aria-current="page">Главная</a><a href="#services">Виды ремонта</a><a href="works.html">Наши работы</a><a href="studio.html">Студия интерьера</a><a href="#process">Этапы</a><a href="#about">О компании</a><a href="#reviews">Отзывы</a></nav>
+  <a href="#calculator" class="header-cta">Рассчитать стоимость</a>
+  <div class="lang-switch" role="group" aria-label="Язык сайта"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="kk" aria-pressed="false">KZ</button></div><button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-photo"></div><div class="hero-overlay"></div><div class="hero-grid" aria-hidden="true"><span></span><span></span></div>
+  <div class="hero-content wrap">
+    <div class="eyebrow hero-eyebrow"><span class="line"></span> АЛМАТЫ · РЕМОНТ ПОД КЛЮЧ</div>
+    <h1 id="hero-title">ДОМ.<br><em>В котором</em><br>ХОЧЕТСЯ ЖИТЬ.</h1>
+    <p>Создаём интерьеры, где продумана каждая деталь. От первого эскиза до чистовой отделки — с понятной сметой и одним ответственным подрядчиком.</p>
+    <a class="button primary" href="#calculator">Рассчитать ремонт <span class="btn-symbol">＋</span></a>
+    <span class="hero-sub">Предварительный расчёт за 60 секунд</span>
+  </div>
+  <div class="hero-bottom wrap"><span>ЭСТЕТИКА / КАЧЕСТВО / КОМФОРТ</span><a href="#services">Листайте, чтобы узнать больше <span>↓</span></a></div>
+</section>
+<section class="intro wrap" id="services">
+  <div class="section-kicker">Наши услуги</div>
+  <div class="heading-row"><h2>Ремонт<br><em>для вашей жизни.</em></h2><p>Выберите уровень преобразования. Мы поможем определить, какие работы действительно нужны, и рассчитать бюджет без лишних расходов.</p></div>
+  <div class="services-grid">
+    <article class="service-card"><button type="button" class="service-picture tile detail tl" data-type="cosmetic" aria-label="Рассчитать косметический ремонт"><span>Выбрать</span></button><div class="service-copy"><h3>Косметический</h3><p>Быстрое обновление стен, потолков и пола. Для квартиры, которой нужна свежесть.</p><div class="service-bottom"><span>от <strong>25 000 ₸/м²</strong></span><button type="button" class="small-cta" data-type="cosmetic">Рассчитать <span>＋</span></button></div></div></article>
+    <article class="service-card"><button type="button" class="service-picture tile detail tr" data-type="capital" aria-label="Рассчитать капитальный ремонт"><span>Выбрать</span></button><div class="service-copy"><h3>Капитальный</h3><p>Полное обновление: демонтаж, инженерные сети, выравнивание и чистовая отделка.</p><div class="service-bottom"><span>от <strong>50 000 ₸/м²</strong></span><button type="button" class="small-cta" data-type="capital">Рассчитать <span>＋</span></button></div></div></article>
+    <article class="service-card"><button type="button" class="service-picture tile detail bl" data-type="designer" aria-label="Рассчитать дизайнерский ремонт"><span>Выбрать</span></button><div class="service-copy"><h3>Дизайнерский</h3><p>Интерьер по индивидуальному проекту: авторские решения, сложные детали и материалы.</p><div class="service-bottom"><span>от <strong>85 000 ₸/м²</strong></span><button type="button" class="small-cta" data-type="designer">Рассчитать <span>＋</span></button></div></div></article>
+  </div><p class="note">Цены приведены для демонстрации калькулятора, за работы без материалов.</p>
+</section>
+<section class="projects dark" id="projects">
+  <div class="wrap">
+    <div class="section-kicker">Преображение пространства</div>
+    <div class="heading-row"><h2>Было.<br><em>Стало.</em></h2><p>Оцените, как меняется пространство после ремонта. Передвиньте разделитель, чтобы увидеть разницу.</p></div>
+    <div class="project-tabs" role="group" aria-label="Выберите пример"><button class="project-tab active" data-project="living" aria-pressed="true">Гостиная</button><button class="project-tab" data-project="kitchen" aria-pressed="false">Кухня</button></div>
+    <div class="comparison" id="comparison" style="--pos:50%">
+      <div class="compare-image tile project tr" id="after" role="img" aria-label="Гостиная после ремонта"></div>
+      <div class="compare-image tile project tl before" id="before" role="img" aria-label="Гостиная до ремонта"></div>
+      <span class="before-label">ДО</span><span class="after-label">ПОСЛЕ</span>
+      <div class="compare-divider"><div class="compare-knob">‹ &nbsp; ›</div></div>
+      <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Разделитель фото до и после">
+    </div>
+    <div class="project-caption"><div><h3 id="projectTitle">Светлая гостиная</h3><p id="projectDesc">Чистовая отделка, естественное дерево, продуманное освещение.</p></div><span>Визуализация · пример преображения</span></div>
+    <div class="all-works"><a class="button studio-link" href="works.html#renovation-story">Смотреть анимацию ремонта <span class="btn-symbol">＋</span></a><a class="button primary" href="works.html">Смотреть все примеры работ <span class="btn-symbol">＋</span></a><a class="button studio-link" href="studio.html">Попробовать студию интерьера <span class="btn-symbol">＋</span></a></div>
+  </div>
+</section>
+<section id="process" class="process-section"><div class="wrap"><div class="section-kicker">Как мы работаем</div><div class="heading-row"><h2>От идеи<br><em>до ключей.</em></h2><p>Посмотрите каждый этап — от измерений и планирования до готовой квартиры. Нажмите на карточку, чтобы узнать подробности.</p></div>
+  <div class="process-layout"><div class="process-visual"><img id="processImage" src="assets/details.png" alt="Этап ремонта"><div class="process-visual-shade"></div><div class="process-visual-copy"><span id="stageCounter">1 / 5</span><h3 id="stageTitle">Замер и консультация</h3><p id="stageDesc">Обсуждаем ваши пожелания, измеряем помещения и определяем объём работ.</p></div><div class="process-progress"><span id="stageProgress"></span></div></div>
+  <div class="process-steps" role="group" aria-label="Этапы ремонта">
+  <button class="process-step active" data-step="0" aria-pressed="true"><span>01</span><strong>Замер и консультация</strong><span>＋</span></button>
+  <button class="process-step" data-step="1" aria-pressed="false"><span>02</span><strong>Проект и смета</strong><span>＋</span></button>
+  <button class="process-step" data-step="2" aria-pressed="false"><span>03</span><strong>Черновые работы</strong><span>＋</span></button>
+  <button class="process-step" data-step="3" aria-pressed="false"><span>04</span><strong>Чистовая отделка</strong><span>＋</span></button>
+  <button class="process-step" data-step="4" aria-pressed="false"><span>05</span><strong>Приёмка и сдача</strong><span>＋</span></button>
+  </div></div><div class="process-actions"><button id="stagePlay" type="button" class="button outline">Показать этапы автоматически</button><a href="#calculator" class="button primary">Рассчитать ремонт <span class="btn-symbol">＋</span></a></div></div></section>
+<section id="about" class="about wrap">
+  <div class="section-kicker">О компании</div>
+  <div class="about-grid">
+    <div class="about-visual tile detail br" role="img" aria-label="Рабочий стол архитектора с планами и образцами материалов"><span>FORMA · STUDIO</span></div>
+    <div class="about-content"><h2>Не просто ремонт.<br><em>Новый образ жизни.</em></h2><p class="large-copy">FORMA — концепция студии, которая объединяет эстетику дизайна и практичность строительства. Наша цель — чтобы вы наслаждались своим домом, а не процессом ремонта.</p>
+      <div class="about-list">
+        <div><span class="check-mark">✓</span><div><h3>Понятная смета</h3><p>Состав работ, стоимость и этапы согласуются до начала.</p></div></div>
+        <div><span class="check-mark">✓</span><div><h3>Один ответственный подрядчик</h3><p>Координация мастеров и контроль качества на каждом этапе.</p></div></div>
+        <div><span class="check-mark">✓</span><div><h3>Внимание к деталям</h3><p>Решения под ваш интерьер, привычки и бюджет.</p></div></div>
+      </div>
+      <a class="button outline" href="#calculator">Обсудить ваш ремонт <span class="btn-symbol">＋</span></a>
+    </div>
+  </div>
+</section>
+<section id="reviews" class="reviews">
+ <div class="wrap">
+  <div class="section-kicker">Отзывы</div><div class="heading-row"><h2>Впечатления<br><em>после ремонта.</em></h2><p>Демонстрационный блок с примерами оформления отзывов. Реальные отзывы добавляются после согласования с заказчиком.</p></div>
+  <div class="review-panel">
+    <div class="quote-mark" aria-hidden="true">“</div>
+    <div class="quote-content"><div class="stars" aria-label="Пять из пяти звёзд">★★★★★</div><blockquote id="reviewText">«Главное для нас — понимать, за что платишь. Понравилось, что есть подробная смета, план работ и возможность согласовывать изменения.»</blockquote><div class="review-sign"><div class="initial" id="reviewInitial">А</div><div><strong id="reviewName">Пример отзыва · капитальный ремонт</strong><p id="reviewDetail">Условный клиент · учебный макет</p></div></div></div>
+    <div class="review-controls"><span id="reviewCount">01 / 03</span><div><button id="reviewPrev" aria-label="Предыдущий отзыв">‹</button><button id="reviewNext" aria-label="Следующий отзыв">›</button></div></div>
+  </div>
+ </div>
+</section>
+<section id="calculator" class="calculator dark">
+  <div class="wrap">
+    <div class="section-kicker">Калькулятор ремонта</div><div class="heading-row"><h2>Ваш ремонт.<br><em>Ваш бюджет.</em></h2><p>Укажите параметры квартиры. Получите ориентировочную стоимость работ сразу — без звонка и ожидания.</p></div>
+    <div class="calc-grid">
+      <form class="calc-form" id="calcForm"><div class="picked-style" id="pickedStyle" hidden></div>
+        <div class="calc-field"><label for="area">Площадь квартиры, м²</label><div class="area-row"><input type="range" id="area" min="20" max="200" value="60" step="1"><div class="number-box"><input id="areaNumber" type="number" min="20" max="200" value="60" aria-label="Площадь, квадратных метров"><span>м²</span></div></div><div class="range-labels"><span>20 м²</span><span>200 м²</span></div></div>
+        <fieldset class="calc-field"><legend>Вид ремонта</legend><div class="option-grid"><label><input type="radio" name="repairType" value="cosmetic"><span>Косметический</span></label><label><input type="radio" name="repairType" value="capital" checked><span>Капитальный</span></label><label><input type="radio" name="repairType" value="designer"><span>Дизайнерский</span></label></div></fieldset>
+        <fieldset class="calc-field"><legend>Состояние квартиры</legend><div class="option-grid two"><label><input type="radio" name="condition" value="1" checked><span>Новостройка</span></label><label><input type="radio" name="condition" value="1.15"><span>Вторичное жильё</span></label></div></fieldset>
+        <fieldset class="calc-field"><legend>Дополнительно</legend><div class="checks"><label><input type="checkbox" id="materials"> <span>Учесть ориентир на материалы</span></label><label><input type="checkbox" id="design"> <span>Добавить дизайн-проект</span></label></div></fieldset>
+      </form>
+      <aside class="estimate">
+        <p class="estimate-label">Предварительная стоимость</p><output id="cost" aria-live="polite">3 000 000 ₸</output><p class="estimate-sub" id="costPer">50 000 ₸ / м²</p>
+        <div class="estimate-breakdown"><div><span>Ремонтные работы</span><strong id="workCost">3 000 000 ₸</strong></div><div><span>Материалы</span><strong id="materialCost">—</strong></div><div><span>Дизайн-проект</span><strong id="designCost">—</strong></div></div>
+        <button type="button" class="button primary" id="requestBtn">Получить консультацию <span class="btn-symbol">＋</span></button>
+        <button class="text-button" id="downloadBtn" type="button">Скачать расчёт</button>
+        <p class="estimate-note">Демонстрационный расчёт не является коммерческим предложением. Точная смета составляется после осмотра.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a><div>Алматы, Казахстан<br><span>Ремонт и отделка квартир</span></div><a href="works.html">Наши работы</a><a href="studio.html">Студия интерьера</a><a href="#calculator">Рассчитать стоимость</a><a href="#top">Наверх ↑</a></div><div class="wrap footer-note">© 2026 FORMA · Учебный проект. Название, цены, визуализации и тексты отзывов демонстрационные.</div></footer>
+<dialog id="leadDialog"><form id="leadForm"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><div id="leadFields"><div class="section-kicker">Ваш первый шаг</div><h2>Обсудим <em>проект.</em></h2><p id="leadEstimate"></p><label for="leadName">Как к вам обращаться?</label><input id="leadName" name="name" placeholder="Имя" autocomplete="given-name" required maxlength="80"><label for="leadPhone">Ваш номер телефона</label><input id="leadPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" minlength="7" required><p class="note">Учебный режим: заявка останется только в этом браузере и не будет отправлена компании. Можно использовать тестовые данные.</p><label class="consent"><input type="checkbox" required> Согласен на локальное сохранение тестовой заявки.</label><button class="button primary" type="submit">Сохранить тестовую заявку</button></div><div id="leadSuccess" hidden><h2>Заявка <em>сохранена.</em></h2><p>Тестовая заявка сохранена в этом браузере. Данные не отправлялись на сервер.</p><a class="button primary telegram-action" href="https://t.me/Lysi_Yeremeyeva" target="_blank" rel="noopener">Открыть чат в Telegram</a><button type="button" class="button outline" id="closeSuccess">Готово</button></div></form></dialog>
+<script src="app.js" defer></script>
+<script src="i18n.js" defer></script><script src="enhancements.js" defer></script></body></html>

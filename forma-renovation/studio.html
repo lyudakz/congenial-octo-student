@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e5df"><meta name="description" content="Интерактивная студия FORMA: выберите стиль интерьера, сравните варианты и рассчитайте ремонт."><title>Студия интерьера — FORMA</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="enhancements.css"></head>
+<body>
+<header class="header">
+ <a href="index.html" class="brand" aria-label="FORMA — на главную"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a><span class="brand-detail">АРХИТЕКТУРА<br>ВАШЕГО ДОМА</span>
+ <nav id="nav" aria-label="Главное меню"><a href="index.html">Главная</a><a href="index.html#services">Виды ремонта</a><a href="works.html">Наши работы</a><a href="studio.html" class="nav-current" aria-current="page">Студия интерьера</a><a href="index.html#about">О компании</a><a href="index.html#reviews">Отзывы</a></nav>
+ <a href="index.html#calculator" class="header-cta">Рассчитать стоимость</a><div class="lang-switch" role="group" aria-label="Язык сайта"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="kk" aria-pressed="false">KZ</button></div><button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+</header>
+<main id="top">
+<section class="studio wrap">
+  <div class="studio-crumb"><a href="index.html">Главная</a><span>/</span><span>Студия интерьера</span></div>
+  <div class="section-kicker">Интерактивная студия</div>
+  <div class="heading-row studio-heading"><h1>Представьте<br><em>свой новый дом.</em></h1><p>Одна комната — четыре совершенно разных интерьера. Выберите стиль, сравните варианты и найдите решения, которые откликаются именно вам.</p></div>
+  <div class="studio-grid">
+   <div class="visual-column">
+     <div class="visual-toolbar"><span>Гостиная · концепция</span><button type="button" id="compareToggle" class="mode-toggle" aria-pressed="false"><span class="mode-icon"><i></i><i></i></span> Сравнить стили</button></div>
+     <div class="studio-image" id="studioImage" style="--pos:50%">
+        <div class="studio-layer scene tl" id="sceneBase" role="img" aria-label="Гостиная в стиле минимализм"></div>
+        <div class="studio-layer scene tr" id="sceneCompare" role="img" aria-label="Гостиная в стиле современной классики" hidden></div>
+        <span id="sceneLabel" class="scene-label">Минимализм</span><span id="compLabel" class="scene-label right" hidden>Современная классика</span>
+        <div class="compare-divider" id="studioDivider" hidden><div class="compare-knob">‹ &nbsp; ›</div></div>
+        <input type="range" id="studioRange" min="0" max="100" value="50" aria-label="Разделитель двух стилей" hidden>
+     </div>
+     <div id="compareControls" class="comparison-controls" hidden><label for="compareSelect">Сравнить выбранный стиль с</label><select id="compareSelect" aria-label="Второй стиль"></select></div>
+     <div class="visual-caption"><p id="styleDescription">Свет, воздух и простота. Чистые линии, нейтральные оттенки и только самое необходимое.</p><span>Эскизная визуализация, не реальный объект</span></div>
+     <div class="palette-body"><div><h3>Палитра и материалы</h3><p>Визуальный ориентир для будущего дизайн-проекта.</p></div><div class="palette" id="palette"></div></div>
+   </div>
+   <aside class="studio-controls">
+     <h2>Выберите стиль</h2>
+     <div class="style-options" role="group" aria-label="Стиль интерьера">
+       <button type="button" class="style-option active" data-style="minimal" aria-pressed="true"><span class="style-thumb scene tl"></span><span><strong>Минимализм</strong><small>Лёгкость и чистые линии</small></span><span class="selected-mark"></span></button>
+       <button type="button" class="style-option" data-style="classic" aria-pressed="false"><span class="style-thumb scene tr"></span><span><strong>Современная классика</strong><small>Элегантность и уют</small></span><span class="selected-mark"></span></button>
+       <button type="button" class="style-option" data-style="loft" aria-pressed="false"><span class="style-thumb scene bl"></span><span><strong>Лофт</strong><small>Характер и фактура</small></span><span class="selected-mark"></span></button>
+       <button type="button" class="style-option" data-style="japandi" aria-pressed="false"><span class="style-thumb scene br"></span><span><strong>Джапанди</strong><small>Природное спокойствие</small></span><span class="selected-mark"></span></button>
+     </div>
+     <div class="studio-area"><label for="studioArea">Площадь всей квартиры, м²</label><div class="studio-area-row"><input id="studioArea" type="range" min="20" max="200" value="60" aria-label="Площадь квартиры"><output id="areaValue">60 м²</output></div></div>
+     <div class="studio-cost"><span>Рекомендуемый формат</span><strong id="recommendedType">Капитальный ремонт</strong><div id="budgetPreview">от 3 000 000 ₸</div><small>Ориентир за работы · учебные цены</small></div>
+     <a id="studioCalc" class="button primary" href="index.html?repair=capital&amp;area=60#calculator">Рассчитать мой ремонт <span class="btn-symbol">＋</span></a>
+     <button type="button" class="text-button" id="saveIdea">Скачать мою идею</button>
+   </aside>
+  </div>
+  <p class="note">Студия показывает готовые концептуальные визуализации. Индивидуальный дизайн создаётся с учётом планировки и пожеланий клиента; расчёт демонстрационный.</p>
+</section>
+<section class="next-step"><div class="wrap next-step-inner"><div><div class="section-kicker">Следующий шаг</div><h2>От идеи<br><em>к реальности.</em></h2></div><div><p>Посмотрите другие варианты оформления комнат и выберите решения для своей квартиры.</p><a href="works.html" class="button primary">Смотреть портфолио <span class="btn-symbol">＋</span></a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a><div>Алматы, Казахстан<br><span>Ремонт и отделка квартир</span></div><a href="index.html">Главная</a><a href="works.html">Наши работы</a><a href="index.html#calculator">Рассчитать стоимость</a></div><div class="wrap footer-note">© 2026 FORMA · Учебный проект. Название, цены, визуализации и тексты отзывов демонстрационные.</div></footer>
+<script src="studio.js" defer></script>
+<script src="i18n.js" defer></script><script src="enhancements.js" defer></script></body></html>

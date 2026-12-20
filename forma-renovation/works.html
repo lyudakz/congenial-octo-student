@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e5df"><meta name="description" content="FORMA — галерея концепций ремонта квартир: гостиные, кухни, спальни, ванные комнаты и прихожие."><title>Наши работы — FORMA</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="works.css"><link rel="stylesheet" href="enhancements.css"></head>
+<body>
+<header class="header">
+  <a href="index.html" class="brand" aria-label="FORMA — на главную"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a>
+  <span class="brand-detail">АРХИТЕКТУРА<br>ВАШЕГО ДОМА</span>
+  <nav id="nav" aria-label="Главное меню"><a href="index.html">Главная</a><a href="index.html#services">Виды ремонта</a><a href="works.html" class="nav-current" aria-current="page">Наши работы</a><a href="studio.html">Студия интерьера</a><a href="index.html#about">О компании</a><a href="index.html#reviews">Отзывы</a></nav>
+  <a href="index.html#calculator" class="header-cta">Рассчитать стоимость</a><div class="lang-switch" role="group" aria-label="Язык сайта"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="kk" aria-pressed="false">KZ</button></div><button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="works-hero">
+    <div class="works-hero-photo"></div><div class="works-hero-overlay"></div>
+    <div class="wrap works-hero-content">
+      <div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><span>Наши работы</span></div>
+      <div class="eyebrow"><span class="line"></span> ПОРТФОЛИО FORMA</div>
+      <h1>Пространства,<br><em>которые вдохновляют.</em></h1>
+      <p>От светлой минималистичной квартиры до выразительного дизайнерского интерьера. Найдите стиль, который подходит именно вам.</p>
+      <div class="cta-buttons"><a class="button primary" href="#gallery">Смотреть коллекцию <span class="btn-symbol">＋</span></a><a class="button studio-link" href="#renovation-story">Анимированная галерея <span class="btn-symbol">＋</span></a></div>
+    </div>
+  </section>
+  <section class="wrap gallery" id="gallery">
+    <div class="section-kicker">Интерьеры</div>
+    <div class="heading-row"><h2>Место для<br><em>вашего вдохновения.</em></h2><p>Выберите интересующую комнату, откройте проект и узнайте, какие решения можно использовать в вашем ремонте.</p></div>
+    <div class="gallery-filter" role="group" aria-label="Фильтр проектов">
+      <button class="filter active" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="filter" type="button" data-filter="living" aria-pressed="false">Гостиные</button>
+      <button class="filter" type="button" data-filter="kitchen" aria-pressed="false">Кухни</button>
+      <button class="filter" type="button" data-filter="bedroom" aria-pressed="false">Спальни</button>
+      <button class="filter" type="button" data-filter="bathroom" aria-pressed="false">Ванные</button>
+      <button class="filter" type="button" data-filter="hall" aria-pressed="false">Прихожие</button>
+    </div>
+    <div class="gallery-header"><span>Концептуальные визуализации</span><span id="galleryCount" role="status">8 проектов</span></div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+    <p class="portfolio-note">Все интерьеры — оригинальные демонстрационные визуализации для учебного портфолио. Это не фотографии выполненных заказов.</p>
+  </section>
+  <section class="story-section dark" id="renovation-story"><div class="wrap">
+  <div class="section-kicker">Фотогалерея</div><div class="heading-row"><h2>Новая жизнь<br><em>хрущёвки.</em></h2><p>Даже небольшая квартира может стать яркой, современной и уютной. Посмотрите фотографии интерьеров после ремонта в динамичной галерее.</p></div>
+  <div class="story-layout"><div class="story-stage"><div class="story-frame"><img id="storyImage" src="assets/renovation-1.webp" alt="Интерьер после ремонта"></div><div class="story-caption"><div><span id="storyCount">1 / 4</span><h3 id="storyTitle">Кухня с ярким акцентом</h3></div><div class="story-nav"><button id="storyPrev" type="button" aria-label="Предыдущая фотография">‹</button><button id="storyPlay" type="button" aria-label="Пауза">Ⅱ</button><button id="storyNext" type="button" aria-label="Следующая фотография">›</button></div></div></div>
+  <div class="story-thumbs" role="group" aria-label="Выберите фотографию">
+  <button class="story-thumb active" data-story="0" aria-pressed="true"><img src="assets/renovation-1.webp" alt="Кухня с ярким акцентом"><span>Кухня с ярким акцентом</span></button>
+  <button class="story-thumb" data-story="1" aria-pressed="false"><img src="assets/renovation-2.webp" alt="Уютная гостиная"><span>Уютная гостиная</span></button>
+  <button class="story-thumb" data-story="2" aria-pressed="false"><img src="assets/renovation-3.webp" alt="Нежная спальня"><span>Нежная спальня</span></button>
+  <button class="story-thumb" data-story="3" aria-pressed="false"><img src="assets/renovation-4.webp" alt="Контрастный интерьер"><span>Контрастный интерьер</span></button>
+  </div></div><p class="note story-note">Фотографии предоставлены для учебного проекта как примеры интерьеров после ремонта. Не являются подтверждением работ FORMA.</p>
+  </div></section><section class="projects dark" id="transformations">
+    <div class="wrap">
+      <div class="section-kicker">Преображение пространства</div>
+      <div class="heading-row"><h2>До ремонта.<br><em>После ремонта.</em></h2><p>Перемещайте разделитель и сравните два варианта. Покажем пример того, как отделка, освещение и продуманная планировка меняют ощущение от дома.</p></div>
+      <div class="project-tabs" role="group" aria-label="Выберите пример"><button class="project-tab active" data-project="living" aria-pressed="true">Гостиная</button><button class="project-tab" data-project="kitchen" aria-pressed="false">Кухня</button></div>
+      <div class="comparison" id="comparison" style="--pos:50%">
+        <div class="compare-image tile project tr" id="after" role="img" aria-label="Гостиная после ремонта"></div>
+        <div class="compare-image tile project tl before" id="before" role="img" aria-label="Гостиная до ремонта"></div>
+        <span class="before-label">ДО</span><span class="after-label">ПОСЛЕ</span><div class="compare-divider"><div class="compare-knob">‹ &nbsp; ›</div></div>
+        <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Разделитель фото до и после">
+      </div>
+      <div class="project-caption"><div><h3 id="projectTitle">Светлая гостиная</h3><p id="projectDesc">Чистовая отделка, естественное дерево, продуманное освещение.</p></div><span>Визуализация · пример преображения</span></div>
+    </div>
+  </section>
+  <section class="work-cta">
+    <div class="wrap work-cta-inner"><div><div class="section-kicker">Ваш будущий интерьер</div><h2>Начнём<br><em>с вашей квартиры.</em></h2></div><div><p>Выбрали идею? Узнайте предварительную стоимость ремонта с учётом площади и уровня отделки.</p><div class="cta-buttons"><a href="index.html#calculator" class="button primary">Рассчитать ремонт <span class="btn-symbol">＋</span></a><a href="studio.html" class="button outline">Выбрать стиль интерьера <span class="btn-symbol">＋</span></a></div></div></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span><span>FORMA<span class="brand-dot">.</span></span></a><div>Алматы, Казахстан<br><span>Ремонт и отделка квартир</span></div><a href="index.html">Главная</a><a href="studio.html">Студия интерьера</a><a href="index.html#calculator">Рассчитать стоимость</a><a href="#top">Наверх ↑</a></div><div class="wrap footer-note">© 2026 FORMA · Учебный проект. Название, цены, визуализации и тексты отзывов демонстрационные.</div></footer>
+<dialog id="projectDialog" class="project-dialog" aria-labelledby="detailTitle">
+  <button class="dialog-close" type="button" aria-label="Закрыть проект">×</button>
+  <div id="detailPhoto" class="detail-photo tile" role="img" aria-label="Визуализация интерьера"></div>
+  <div class="project-dialog-content">
+    <div class="dialog-kicker" id="detailCategory"></div>
+    <h2 id="detailTitle"></h2>
+    <p id="detailDescription"></p>
+    <div class="project-spec"><div><span>Условный формат</span><strong id="detailType"></strong></div><div><span>Площадь всей квартиры (пример)</span><strong id="detailSize"></strong></div></div>
+    <h3>Решения для интерьера</h3><ul id="detailFeatures"></ul>
+    <a id="detailCalc" class="button primary" href="index.html#calculator">Рассчитать похожий ремонт <span class="btn-symbol">＋</span></a>
+    <p class="note">Показан концепт, не выполненный объект. Параметры указаны как пример для расчёта.</p>
+  </div>
+</dialog>
+<script src="works.js" defer></script>
+<script src="i18n.js" defer></script><script src="enhancements.js" defer></script></body></html>
